@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IGNASHKAMUSIC — музыкальные инструменты с доставкой по России</title>
+  <meta name="description" content="Гитары, клавишные, ударные и духовые в IGNASHKAMUSIC. Бесплатно подберём инструмент с музыкантом и доставим по всей стране. Оставьте заявку.">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Favicon (inline SVG, внешних файлов нет) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff6a00'/%3E%3Cg fill='none' stroke='%231c1410' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 17V7l8-1.5V15'/%3E%3Ccircle cx='8' cy='17' r='2'/%3E%3Ccircle cx='16' cy='15' r='2'/%3E%3C/g%3E%3C/svg%3E">
+
+  <!-- Canonical и og:url: раскомментировать и подставить реальный домен -->
+  <!-- <link rel="canonical" href="https://ВАШ-ДОМЕН/"> -->
+  <!-- <meta property="og:url" content="https://ВАШ-ДОМЕН/"> -->
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="IGNASHKAMUSIC">
+  <meta property="og:title" content="IGNASHKAMUSIC — инструмент, который заиграет вместе с вами">
+  <meta property="og:description" content="Консультация музыканта и доставка по всей стране. Подберём гитару, пианино, барабаны или духовой инструмент под ваш уровень и бюджет.">
+  <!-- <meta property="og:image" content="https://example.com/og-image.jpg"> подставить реальный URL (около 1200×630) -->
+
+  <!-- Микроразметка магазина: раскомментировать после подстановки домена и улицы -->
+  <!--
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicStore",
+    "name": "IGNASHKAMUSIC",
+    "url": "https://ВАШ-ДОМЕН/",
+    "telephone": "+79213900531",
+    "email": "ignat7004@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Санкт-Петербург", "addressCountry": "RU" }
+  }
+  </script>
+  -->
+
+  <!-- Шрифты: 2 семейства + системные запасные в font-family.
+       Для скорости можно скачать woff2 и подключить через @font-face со своего сервера. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== 1. ПЕРЕМЕННЫЕ ========== */
+    :root {
+      color-scheme: light;
+
+      /* Палитра: белый + оранжевый. Оранжевый — для заливок, тёмно-оранжевый — для текста (AA на белом) */
+      --color-bg: #ffffff;
+      --color-bg-alt: #fff4ea;
+      --color-surface: #ffffff;
+      --color-border: #f3dcc8;
+      --color-text: #1c1410;
+      --color-muted: #6b5545;
+      --color-ink-soft: #3a1d0a;
+      --color-primary: #ff6a00;
+      --color-primary-hover: #ff8226;
+      --color-primary-deep: #e85d04;
+      --color-accent-text: #c2410c;
+      --color-on-primary: #1c1410;
+      --color-focus: #c2410c;
+
+      --font-head: "Unbounded", "Arial Black", Impact, system-ui, sans-serif;
+      --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+      --fs-h1: clamp(1.8rem, 1.1rem + 3.4vw, 3.25rem);
+      --fs-h2: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+      --fs-h3: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+      --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 14px 34px rgba(232, 93, 4, 0.18);
+      --header-h: 72px;
+      --container: 1200px;
+      --section-space: clamp(3.5rem, 2rem + 6vw, 7rem);
+    }
+
+    /* ========== 2. БАЗА ========== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.6;
+      color: var(--color-text);
+      background: var(--color-bg);
+      overflow-x: hidden;  /* запасной вариант для старых браузеров */
+      overflow-x: clip;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
+    h3 { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-h3); line-height: 1.3; letter-spacing: 0; }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+    :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+    .container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+    .svg-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Ссылка «К содержимому» для клавиатуры */
+    .skip {
+      position: absolute; left: 1rem; top: -100px; z-index: 200; padding: 0.75rem 1rem;
+      background: var(--color-text); color: #fff; font-weight: 700; text-decoration: none; border-radius: var(--radius-sm);
+    }
+    .skip:focus { top: 1rem; }
+
+    /* ========== 3. КНОПКИ ========== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 48px; padding: 0.75rem 1.5rem;
+      border: 2px solid transparent; border-radius: var(--radius-sm);
+      font: 700 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    .btn--primary { background: var(--color-primary); color: var(--color-on-primary); box-shadow: 0 6px 16px rgba(255, 106, 0, 0.3); }
+    .btn--primary:hover { background: var(--color-primary-hover); }
+    .btn--ghost { border-color: var(--color-primary); color: var(--color-accent-text); background: transparent; }
+    .btn--ghost:hover { background: var(--color-primary); color: var(--color-on-primary); }
+    .btn--outline-dark { border-color: var(--color-text); color: var(--color-text); background: transparent; }
+    .btn--outline-dark:hover { background: var(--color-text); color: #fff; }
+    .btn--block { width: 100%; }
+    .btn--icon { flex: none; width: 48px; padding: 0; }
+    .btn--icon svg { width: 22px; height: 22px; }
+
+    /* ========== 4. ШАПКА ========== */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100; height: var(--header-h);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo {
+      display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+      font-family: var(--font-head); font-weight: 800; font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.15rem);
+      letter-spacing: 0.02em; text-decoration: none; text-transform: uppercase;
+    }
+    /* Оранжевая «плашка» вместо оранжевого текста: контраст ≈ 6,3:1 */
+    .logo__accent { background: var(--color-primary); color: var(--color-on-primary); padding: 0 0.3em; border-radius: 6px; }
+    .logo svg { width: 30px; height: 30px; color: var(--color-primary-deep); }
+    .header__actions { display: flex; align-items: center; gap: 0.75rem; }
+    .header__cta { display: none; }
+
+    .burger {
+      width: 44px; height: 44px; display: grid; place-content: center; gap: 5px;
+      background: none; border: 2px solid var(--color-border); border-radius: var(--radius-sm);
+      color: var(--color-text); cursor: pointer;
+    }
+    .burger__bar { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+    .burger[aria-expanded="true"] .burger__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger[aria-expanded="true"] .burger__bar:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded="true"] .burger__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      padding: 0.5rem 1rem 1rem; background: #fff; border-bottom: 1px solid var(--color-border);
+      box-shadow: 0 16px 24px rgba(28, 20, 16, 0.08);
+    }
+    .nav.is-open { display: block; }
+    .nav__list { list-style: none; margin: 0; padding: 0; display: grid; }
+    .nav__link { display: flex; align-items: center; min-height: 48px; padding: 0 0.75rem; font-weight: 600; text-decoration: none; border-radius: var(--radius-sm); }
+    .nav__link:hover { color: var(--color-accent-text); background: var(--color-bg-alt); }
+    .nav__link[aria-current] { color: var(--color-accent-text); box-shadow: inset 0 -3px 0 var(--color-primary); }
+    .nav__cta-item { padding-top: 0.5rem; }
+
+    /* ========== 5. HERO ========== */
+    .hero {
+      padding-top: calc(var(--header-h) + clamp(1.25rem, 5vw, 5rem));
+      padding-bottom: var(--section-space);
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(255, 106, 0, 0.18), transparent 55%),
+        linear-gradient(180deg, #fff, var(--color-bg-alt));
+    }
+    .hero__grid { display: grid; gap: 2rem; align-items: center; }
+    .eyebrow { color: var(--color-accent-text); font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .hero h1 { font-size: var(--fs-h1); font-weight: 700; margin-bottom: 1.25rem; }
+    .hero h1 span {
+      color: var(--color-primary-deep);
+      background: linear-gradient(transparent 62%, rgba(255, 106, 0, 0.25) 62%);
+    }
+    .hero__lead { color: var(--color-muted); max-width: 36rem; margin-bottom: 1.75rem; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+    .hero__perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+    .perk { display: flex; align-items: center; gap: 0.75rem; font-weight: 600; }
+    .perk svg { flex: none; width: 24px; height: 24px; color: var(--color-accent-text); }
+    .hero__visual {
+      border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+      background: linear-gradient(145deg, var(--color-primary-hover), var(--color-primary-deep));
+    }
+    .hero__visual svg { display: block; width: 100%; height: auto; color: #fff; }
+
+    /* ========== 6. СЕКЦИИ И СЕТКИ ========== */
+    .section { padding-block: var(--section-space); }
+    .section--alt { background: var(--color-bg-alt); }
+    .section__head { max-width: 40rem; margin-bottom: 2.5rem; }
+    .section__head h2 { font-size: var(--fs-h2); font-weight: 700; }
+    .section__head p { color: var(--color-muted); margin-top: 0.75rem; }
+
+    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 230px)), 1fr)); }
+    .grid--wide { --min: 290px; }
+    .grid--cats { --min: 200px; }
+
+    .card {
+      position: relative;
+      background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 1.5rem;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    /* Подъём при наведении — только у интерактивных карточек */
+    .card--link:hover, .product:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--color-primary); }
+    .card p { color: var(--color-muted); margin-top: 0.5rem; font-size: 0.95em; }
+    .card--highlight { border: 2px solid var(--color-primary); background: linear-gradient(160deg, #fff0e2, #fff); }
+
+    /* Карточка-ссылка: вся площадь кликабельна через ::after */
+    .card__more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.5rem; font-weight: 700; color: var(--color-accent-text); text-decoration: none; }
+    .card__more::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+    .card--link:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+    .card--link .card__more:focus-visible { outline: none; }
+
+    /* Карточка-призыв (6-я в категориях) */
+    .card--cta { background: linear-gradient(145deg, var(--color-primary-hover), var(--color-primary)); border-color: var(--color-primary); }
+    .card--cta p { color: var(--color-ink-soft); }
+    .card--cta .card__more { color: var(--color-text); }
+    .card--cta .icon-tile { background: var(--color-text); color: var(--color-primary); }
+
+    .icon-tile {
+      width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 1rem;
+      border-radius: var(--radius-sm); color: #fff; background: linear-gradient(135deg, var(--color-primary), var(--color-primary-deep));
+    }
+    .icon-tile svg { width: 26px; height: 26px; }
+
+    /* ========== 7. ТОВАРЫ ========== */
+    .product { display: flex; flex-direction: column; }
+    .product__media {
+      position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; margin-bottom: 1rem; color: var(--color-primary-deep);
+      border-radius: var(--radius-sm); background: linear-gradient(135deg, #ffe4cc, #fff4ea); overflow: hidden;
+    }
+    /* Фото накладывается поверх иконки-заглушки; если файла нет, картинка удаляется и остаётся иконка */
+    .product__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .product__media svg { width: 64px; height: 64px; }
+    .product__tag { color: var(--color-accent-text); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .product h3 { margin: 0.25rem 0 0.75rem; }
+    .product__price { font-family: var(--font-head); font-size: 1.4rem; font-weight: 700; color: var(--color-text); margin-top: auto; padding-bottom: 1rem; }
+
+    /* ========== 8. КАК ЭТО РАБОТАЕТ ========== */
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .step { counter-increment: step; }
+    .step::before {
+      content: counter(step); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 1rem;
+      border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-on-primary);
+      font: 800 1.25rem/1 var(--font-head);
+    }
+
+    /* ========== 9. ОТЗЫВЫ ========== */
+    .review { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+    .review__stars { color: var(--color-primary-deep); letter-spacing: 0.15em; }
+    .review blockquote { margin: 0; color: var(--color-text); }
+    .review figcaption { display: flex; align-items: center; gap: 0.75rem; margin-top: auto; }
+    .review__avatar {
+      width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%;
+      background: var(--color-accent-text); color: #fff; font-weight: 700;
+    }
+    .review__name { font-weight: 700; display: block; }
+    .review__role { color: var(--color-muted); font-size: 0.875rem; }
+
+    /* ========== 10. ФОРМА (оранжевая плашка) ========== */
+    .lead {
+      display: grid; gap: 2rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--color-primary-hover), var(--color-primary));
+      color: var(--color-on-primary); box-shadow: var(--shadow);
+    }
+    .lead :focus-visible { outline-color: var(--color-text); }
+    .lead h2 { font-size: var(--fs-h2); font-weight: 700; margin-bottom: 1rem; }
+    .lead__text { color: var(--color-ink-soft); margin-bottom: 1.25rem; }
+    .lead__list { list-style: none; margin: 0 0 1.75rem; padding: 0; display: grid; gap: 0.5rem; }
+    .lead .perk svg { color: var(--color-text); }
+    .lead .btn--primary { background: var(--color-text); color: #fff; box-shadow: none; }
+    .lead .btn--primary:hover { background: #3a2619; }
+
+    .contact-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .contact-alt p { width: 100%; font-weight: 700; }
+
+    .form { display: grid; gap: 1rem; }
+    .form__row { display: grid; gap: 1rem; }
+    .field { display: grid; gap: 0.4rem; }
+    .field label { font-weight: 600; font-size: 0.95rem; }
+    .field input {
+      min-height: 48px; padding: 0.6rem 0.9rem; font: inherit; font-size: 1rem; color: var(--color-text);
+      background: #fff; border: 2px solid transparent; border-radius: var(--radius-sm);
+    }
+    .field input::placeholder { color: #7a6a5e; }
+    .field input:hover { border-color: var(--color-text); }
+    .form__context {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem;
+      padding: 0.25rem 0.9rem; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.55); font-weight: 600;
+    }
+    .link-btn { min-height: 44px; min-width: 44px; padding: 0; background: none; border: 0; font: inherit; font-weight: 700; color: var(--color-text); text-decoration: underline; cursor: pointer; }
+    .check { display: flex; align-items: flex-start; gap: 0.75rem; min-height: 44px; font-size: 0.9rem; color: var(--color-ink-soft); cursor: pointer; }
+    .check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--color-text); }
+    .check a { color: var(--color-text); font-weight: 700; text-decoration: underline; }
+    .form__status { color: var(--color-text); font-weight: 700; min-height: 1.5em; }
+
+    /* ========== 11. ФУТЕР ========== */
+    .footer { padding-top: var(--section-space); background: var(--color-bg-alt); border-top: 4px solid var(--color-primary); }
+    .footer__grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); padding-bottom: 2.5rem; }
+    .footer h2 { font-family: var(--font-head); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--color-accent-text); }
+    .footer p, .footer address { color: var(--color-muted); font-style: normal; font-size: 0.95rem; }
+    .footer__list { list-style: none; margin: 0; padding: 0; }
+    .footer__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-muted); text-decoration: none; font-weight: 600; }
+    .footer__link:hover { color: var(--color-accent-text); text-decoration: underline; }
+    /* Запас снизу, чтобы мобильная плавающая кнопка не перекрывала копирайт */
+    .footer__bottom { border-top: 1px solid var(--color-border); padding-block: 1.25rem calc(1.25rem + 76px); color: var(--color-muted); font-size: 0.875rem; }
+
+    /* ========== 12. МОБИЛЬНАЯ ПЛАВАЮЩАЯ КНОПКА ========== */
+    .sticky-cta {
+      position: fixed; inset: auto 0 0 0; z-index: 90; display: flex; gap: 0.75rem;
+      padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--color-border);
+      transition: transform 0.25s ease, visibility 0.25s;
+    }
+    .sticky-cta .btn:first-child { flex: 1; }
+    .sticky-cta.is-hidden { transform: translateY(100%); visibility: hidden; }
+
+    /* ========== 13. АНИМАЦИЯ ПОЯВЛЕНИЯ (только при наличии JS) ========== */
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ========== 14. БРЕЙКПОИНТЫ (mobile-first) ========== */
+    @media (min-width: 600px) {
+      .form__row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 900px) {
+      .hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; }
+      .hero__perks { grid-template-columns: 1fr 1fr; }
+      .grid--cats { grid-template-columns: repeat(3, 1fr); }
+      .lead { grid-template-columns: 1fr 1fr; align-items: start; gap: 3rem; }
+      .sticky-cta { display: none; }
+      .footer__bottom { padding-block: 1.25rem; }
+    }
+    /* Меню в шапке — с 1024px, чтобы логотип, ссылки и кнопка не толкались */
+    @media (min-width: 1024px) {
+      .burger { display: none; }
+      .header__cta { display: inline-flex; }
+      .nav { display: block; position: static; padding: 0; background: none; border: 0; box-shadow: none; }
+      .nav__list { display: flex; gap: 0.25rem; }
+      .nav__cta-item { display: none; }
+    }
+    @media (min-width: 1200px) {
+      .card { padding: 1.75rem; }
+    }
+
+    /* ========== 15. УМЕНЬШЕНИЕ ДВИЖЕНИЯ ========== */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .btn:hover, .card--link:hover, .product:hover { transform: none; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">К содержимому</a>
+
+  <!-- Спрайт иконок (inline SVG) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-guitar" viewBox="0 0 24 24"><path d="M19 3l2 2-5 5"/><path d="M15 9l-1.5 1.5"/><circle cx="9" cy="15" r="5"/><circle cx="9" cy="15" r="1.5"/></symbol>
+    <symbol id="i-keys" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 6v12M12 6v12M16 6v12"/></symbol>
+    <symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="3"/><path d="M4 9v7c0 1.7 3.6 3 8 3s8-1.3 8-3V9"/><path d="M9 5L5 2M15 5l4-3"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 10h10l7-4v12l-7-4H3z"/><path d="M7 14v3"/></symbol>
+    <symbol id="i-pick" viewBox="0 0 24 24"><path d="M12 3c5 0 7 3 7 6 0 5-4 10-7 12-3-2-7-7-7-12 0-3 2-6 7-6z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l4 3v4h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-return" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  </svg>
+
+  <!-- ========== ШАПКА ========== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="IGNASHKAMUSIC — на главную">
+        <svg class="svg-icon" aria-hidden="true"><use href="#i-note"/></svg>
+        <span>IGNASHKA<span class="logo__accent">MUSIC</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <!-- «Каталог» ведёт к категориям; когда появится полный каталог, ссылку можно перенаправить на него -->
+          <li><a class="nav__link" href="#catalog">Каталог</a></li>
+          <li><a class="nav__link" href="#benefits">Преимущества</a></li>
+          <li><a class="nav__link" href="#reviews">Отзывы</a></li>
+          <li><a class="nav__link" href="#contacts">Контакты</a></li>
+          <li class="nav__cta-item"><a class="btn btn--primary btn--block" href="#lead">Получить консультацию</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--primary header__cta" href="#lead">Получить консультацию</a>
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span class="burger__bar"></span><span class="burger__bar"></span><span class="burger__bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HERO ========== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div>
+          <p class="eyebrow">Магазин музыкальных инструментов</p>
+          <h1 id="hero-title">Инструмент, который <span>заиграет</span> вместе с вами</h1>
+          <p class="hero__lead">Гитары, клавишные, ударные и духовые с живой консультацией музыканта и доставкой по всей стране. Подберём то, что подойдёт именно вам, а не то, что дороже.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#lead">Получить консультацию</a>
+            <a class="btn btn--ghost" href="#catalog">Смотреть каталог</a>
+          </div>
+          <ul class="hero__perks">
+            <li class="perk"><svg class="svg-icon" aria-hidden="true"><use href="#i-chat"/></svg>Консультация музыканта — бесплатно</li>
+            <li class="perk"><svg class="svg-icon" aria-hidden="true"><use href="#i-truck"/></svg>Доставка по всей стране</li>
+          </ul>
+        </div>
+
+        <!-- Визуальный элемент. Для фото: заменить блок на <img src="..." alt="..." width="..." height="..."> (в hero без lazy — он на первом экране) -->
+        <div class="hero__visual" aria-hidden="true">
+          <svg viewBox="0 0 480 400" focusable="false">
+            <circle cx="240" cy="200" r="170" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2"/>
+            <circle cx="240" cy="200" r="130" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"/>
+            <circle cx="240" cy="200" r="90" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="2"/>
+            <g fill="currentColor">
+              <rect x="80" y="160" width="20" height="80" rx="10" opacity="0.55"/>
+              <rect x="116" y="130" width="20" height="140" rx="10" opacity="0.65"/>
+              <rect x="152" y="100" width="20" height="200" rx="10" opacity="0.75"/>
+              <rect x="188" y="70" width="20" height="260" rx="10" opacity="0.88"/>
+              <rect x="224" y="50" width="20" height="300" rx="10"/>
+              <rect x="260" y="80" width="20" height="240" rx="10" opacity="0.88"/>
+              <rect x="296" y="110" width="20" height="180" rx="10" opacity="0.75"/>
+              <rect x="332" y="140" width="20" height="120" rx="10" opacity="0.65"/>
+              <rect x="368" y="165" width="20" height="70" rx="10" opacity="0.55"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== КАТЕГОРИИ ========== -->
+    <section class="section section--alt" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Каталог</p>
+          <h2 id="catalog-title">Найдите свой инструмент</h2>
+          <p>Пять направлений — от первой гитары для ребёнка до сценического оборудования для профессионала.</p>
+        </div>
+        <div class="grid grid--cats reveal">
+          <article class="card card--link">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-guitar"/></svg></div>
+            <h3>Гитары</h3>
+            <p>Акустические, классические и электрогитары: от первого грифа до большой сцены.</p>
+            <a class="card__more" href="#lead" data-interest="Категория: Гитары" aria-label="Подобрать: гитары">Подобрать →</a>
+          </article>
+          <article class="card card--link">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-keys"/></svg></div>
+            <h3>Клавишные</h3>
+            <p>Цифровые пианино и синтезаторы с отзывчивой клавиатурой и живым звуком.</p>
+            <a class="card__more" href="#lead" data-interest="Категория: Клавишные" aria-label="Подобрать: клавишные">Подобрать →</a>
+          </article>
+          <article class="card card--link">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-drum"/></svg></div>
+            <h3>Ударные</h3>
+            <p>Акустические и электронные установки, барабаны, тарелки и педали.</p>
+            <a class="card__more" href="#lead" data-interest="Категория: Ударные" aria-label="Подобрать: ударные">Подобрать →</a>
+          </article>
+          <article class="card card--link">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-wind"/></svg></div>
+            <h3>Духовые</h3>
+            <p>Саксофоны, флейты и трубы — для оркестра, джема и души.</p>
+            <a class="card__more" href="#lead" data-interest="Категория: Духовые" aria-label="Подобрать: духовые">Подобрать →</a>
+          </article>
+          <article class="card card--link">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-pick"/></svg></div>
+            <h3>Аксессуары</h3>
+            <p>Струны, медиаторы, тюнеры, чехлы и всё для ухода за инструментом.</p>
+            <a class="card__more" href="#lead" data-interest="Категория: Аксессуары" aria-label="Подобрать: аксессуары">Подобрать →</a>
+          </article>
+          <!-- Шестая карточка — призыв к действию -->
+          <article class="card card--link card--cta">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
+            <h3>Не знаете, что выбрать?</h3>
+            <p>Музыкант поможет подобрать инструмент под ваш уровень и бюджет.</p>
+            <a class="card__more" href="#lead" aria-label="Спросить музыканта">Спросить музыканта →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ПОПУЛЯРНЫЕ ТОВАРЫ ========== -->
+    <section class="section" id="popular" aria-labelledby="popular-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Хиты продаж</p>
+          <h2 id="popular-title">Что выбирают чаще всего</h2>
+          <p>Проверенные модели, которые нас самих не раз выручали на репетициях.</p>
+        </div>
+        <div class="grid grid--wide reveal">
+          <article class="card product">
+            <!-- Положить своё фото в img/guitar-dreadnought.webp (около 800×600). Нет файла — остаётся иконка -->
+            <div class="product__media">
+              <svg class="svg-icon" aria-hidden="true"><use href="#i-guitar"/></svg>
+              <img src="img/guitar-dreadnought.webp" alt="Акустическая гитара Dreadnought Classic" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <span class="product__tag">Гитары</span>
+            <h3>Акустическая гитара Dreadnought Classic</h3>
+            <p class="product__price">14 900 ₽</p>
+            <a class="btn btn--ghost" href="#lead" data-interest="Акустическая гитара Dreadnought Classic" aria-label="Подробнее: акустическая гитара Dreadnought Classic">Подробнее</a>
+          </article>
+          <article class="card product">
+            <!-- Положить своё фото в img/digital-piano.webp -->
+            <div class="product__media">
+              <svg class="svg-icon" aria-hidden="true"><use href="#i-keys"/></svg>
+              <img src="img/digital-piano.webp" alt="Цифровое пианино, 88 клавиш" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <span class="product__tag">Клавишные</span>
+            <h3>Цифровое пианино, 88 клавиш</h3>
+            <p class="product__price">42 500 ₽</p>
+            <a class="btn btn--ghost" href="#lead" data-interest="Цифровое пианино, 88 клавиш" aria-label="Подробнее: цифровое пианино, 88 клавиш">Подробнее</a>
+          </article>
+          <article class="card product">
+            <!-- Положить своё фото в img/guitar-electric.webp -->
+            <div class="product__media">
+              <svg class="svg-icon" aria-hidden="true"><use href="#i-guitar"/></svg>
+              <img src="img/guitar-electric.webp" alt="Электрогитара Stage Pro" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <span class="product__tag">Гитары</span>
+            <h3>Электрогитара Stage Pro</h3>
+            <p class="product__price">27 900 ₽</p>
+            <a class="btn btn--ghost" href="#lead" data-interest="Электрогитара Stage Pro" aria-label="Подробнее: электрогитара Stage Pro">Подробнее</a>
+          </article>
+          <article class="card product">
+            <!-- Положить своё фото в img/drums-electronic.webp -->
+            <div class="product__media">
+              <svg class="svg-icon" aria-hidden="true"><use href="#i-drum"/></svg>
+              <img src="img/drums-electronic.webp" alt="Электронная ударная установка" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <span class="product__tag">Ударные</span>
+            <h3>Электронная ударная установка</h3>
+            <p class="product__price">38 900 ₽</p>
+            <a class="btn btn--ghost" href="#lead" data-interest="Электронная ударная установка" aria-label="Подробнее: электронная ударная установка">Подробнее</a>
+          </article>
+          <article class="card product">
+            <!-- Положить своё фото в img/ukulele.webp -->
+            <div class="product__media">
+              <svg class="svg-icon" aria-hidden="true"><use href="#i-guitar"/></svg>
+              <img src="img/ukulele.webp" alt="Укулеле концертный" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <span class="product__tag">Гитары</span>
+            <h3>Укулеле концертный</h3>
+            <p class="product__price">5 900 ₽</p>
+            <a class="btn btn--ghost" href="#lead" data-interest="Укулеле концертный" aria-label="Подробнее: укулеле концертный">Подробнее</a>
+          </article>
+          <article class="card product">
+            <!-- Положить своё фото в img/sax-alto.webp -->
+            <div class="product__media">
+              <svg class="svg-icon" aria-hidden="true"><use href="#i-wind"/></svg>
+              <img src="img/sax-alto.webp" alt="Альт-саксофон для начинающих" width="800" height="600" loading="lazy" decoding="async" onerror="this.remove()">
+            </div>
+            <span class="product__tag">Духовые</span>
+            <h3>Альт-саксофон для начинающих</h3>
+            <p class="product__price">54 000 ₽</p>
+            <a class="btn btn--ghost" href="#lead" data-interest="Альт-саксофон для начинающих" aria-label="Подробнее: альт-саксофон для начинающих">Подробнее</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ПРЕИМУЩЕСТВА ========== -->
+    <section class="section section--alt" id="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Почему мы</p>
+          <h2 id="benefits-title">Музыканты для музыкантов</h2>
+          <p>Мы не просто продаём инструменты — мы на них играем и знаем, о чём говорим.</p>
+        </div>
+        <div class="grid reveal">
+          <article class="card card--highlight">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
+            <h3>Консультация музыканта</h3>
+            <p>Подберём инструмент под ваш уровень, стиль и бюджет. Расскажем, на чём можно сэкономить, а на чём — нельзя.</p>
+          </article>
+          <article class="card card--highlight">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-truck"/></svg></div>
+            <h3>Доставка по всей стране</h3>
+            <p>Надёжно упакуем и отправим в любой город. Хрупкие инструменты едут в усиленной таре.</p>
+          </article>
+          <article class="card">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-shield"/></svg></div>
+            <h3>Проверка перед отправкой</h3>
+            <p>Каждый инструмент настраиваем и проверяем на звук. К вам он приезжает готовым к игре.</p>
+          </article>
+          <article class="card">
+            <div class="icon-tile"><svg class="svg-icon" aria-hidden="true"><use href="#i-return"/></svg></div>
+            <h3>Возврат в течение 14 дней</h3>
+            <!-- ПРОВЕРИТЬ срок и условия возврата с юристом, затем уточнить текст -->
+            <p>Не подошёл по ощущениям? Обменяем или вернём деньги. Условия возврата подробно расскажет музыкант.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== КАК ЭТО РАБОТАЕТ ========== -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Как это работает</p>
+          <h2 id="how-title">Три шага до первого звука</h2>
+        </div>
+        <ol class="grid steps reveal">
+          <li class="card step">
+            <h3>Оставляете заявку</h3>
+            <p>Имя и телефон — больше ничего не нужно. Это бесплатно и ни к чему не обязывает.</p>
+          </li>
+          <li class="card step">
+            <h3>Музыкант перезванивает</h3>
+            <p>В течение рабочего дня расспросит о ваших целях и бюджете и предложит 2–3 подходящих варианта.</p>
+          </li>
+          <li class="card step">
+            <h3>Получаете инструмент</h3>
+            <p>Настроим, проверим на звук и доставим в любой город по всей стране.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== ОТЗЫВЫ ========== -->
+    <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Отзывы</p>
+          <h2 id="reviews-title">Нам доверяют первый аккорд</h2>
+        </div>
+        <!-- ВАЖНО: перед запуском заменить на реальные отзывы клиентов (с их согласия) -->
+        <div class="grid grid--wide reveal">
+          <figure class="card review">
+            <span class="review__stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <blockquote><p>Выбирали первую гитару для сына-второклассника. Музыкант в чате объяснил, какой нужен размер, и не навязал лишнего. Инструмент приехал за три дня, сын не выпускает его из рук.</p></blockquote>
+            <figcaption>
+              <span class="review__avatar" aria-hidden="true">АК</span>
+              <span><span class="review__name">Анна К.</span><span class="review__role">мама школьника, Казань</span></span>
+            </figcaption>
+          </figure>
+          <figure class="card review">
+            <span class="review__stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <blockquote><p>Искал электрогитару для группы. Ребята сравнили модели по звуку на записи и подсказали вариант на 8 000 ₽ дешевле. Звучит лучше, чем я ожидал.</p></blockquote>
+            <figcaption>
+              <span class="review__avatar" aria-hidden="true">ДС</span>
+              <span><span class="review__name">Дмитрий С.</span><span class="review__role">гитарист, Екатеринбург</span></span>
+            </figcaption>
+          </figure>
+          <figure class="card review">
+            <span class="review__stars" role="img" aria-label="Оценка 5 из 5">★★★★★</span>
+            <blockquote><p>Заказываю цифровые пианино для своих учеников. Всё проверяют перед отправкой, упаковка надёжная, на вопросы отвечают быстро и по делу.</p></blockquote>
+            <figcaption>
+              <span class="review__avatar" aria-hidden="true">МВ</span>
+              <span><span class="review__name">Марина В.</span><span class="review__role">преподаватель музыки, Новосибирск</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ЗАЯВКА ========== -->
+    <section class="section" id="lead" aria-labelledby="lead-title">
+      <div class="container">
+        <div class="lead reveal">
+          <div>
+            <h2 id="lead-title">Подберём инструмент под вас</h2>
+            <p class="lead__text">Оставьте заявку, и музыкант перезвонит в течение рабочего дня. Расспросит о ваших целях и бюджете и предложит 2–3 подходящих варианта.</p>
+            <ul class="lead__list">
+              <li class="perk"><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Бесплатно и без обязательств</li>
+              <li class="perk"><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Подбор под ваш уровень и бюджет</li>
+              <li class="perk"><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Доставка по всей стране</li>
+            </ul>
+
+            <!-- Альтернативные способы связи. ЗАМЕНИТЬ ссылку на Telegram на свою (например, https://t.me/ваш_ник) -->
+            <div class="contact-alt">
+              <p>Удобнее связаться сразу?</p>
+              <a class="btn btn--outline-dark" href="tel:+79213900531">Позвонить</a>
+              <a class="btn btn--outline-dark" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram</a>
+            </div>
+          </div>
+
+          <!-- action оставлен пустым: подключить обработчик через FORM_ENDPOINT в скрипте внизу страницы -->
+          <form class="form" id="lead-form" action="" method="post">
+            <p class="form__context" id="interest-note" hidden>
+              <span>Вы выбрали: <strong id="interest-text"></strong></span>
+              <button class="link-btn" type="button" id="interest-clear">Убрать</button>
+            </p>
+            <input type="hidden" name="interest" id="interest">
+
+            <div class="form__row">
+              <div class="field">
+                <label for="name">Ваше имя</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Иван" required>
+              </div>
+              <div class="field">
+                <label for="phone">Телефон</label>
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" pattern="[\d\s+\(\)\-]{10,}" title="Телефон в формате +7 900 000-00-00" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Email (необязательно)</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+            </div>
+
+            <!-- Страницу политики конфиденциальности (privacy.html) нужно создать -->
+            <label class="check">
+              <input type="checkbox" name="consent" required>
+              <span>Согласен(на) на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a> для связи со мной</span>
+            </label>
+
+            <button class="btn btn--primary btn--block" type="submit">Получить консультацию</button>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== ФУТЕР ========== -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo" href="#top" aria-label="IGNASHKAMUSIC — наверх">
+          <svg class="svg-icon" aria-hidden="true"><use href="#i-note"/></svg>
+          <span>IGNASHKA<span class="logo__accent">MUSIC</span></span>
+        </a>
+        <p>Музыкальные инструменты с консультацией музыканта и доставкой по всей стране.</p>
+      </div>
+      <div>
+        <h2>Контакты</h2>
+        <address>
+          г. Санкт-Петербург<br>
+          Шоурум — по записи, ежедневно 10:00–20:00<br>
+          <a class="footer__link" href="tel:+79213900531">+7 (921) 390-05-31</a><br>
+          <a class="footer__link" href="mailto:ignat7004@gmail.com">ignat7004@gmail.com</a>
+        </address>
+      </div>
+      <div>
+        <h2>Мы в соцсетях</h2>
+        <ul class="footer__list">
+          <!-- ЗАМЕНИТЬ href="#top" на реальные ссылки на соцсети -->
+          <li><a class="footer__link" href="#top">Telegram</a></li>
+          <li><a class="footer__link" href="#top">VK</a></li>
+          <li><a class="footer__link" href="#top">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">© 2026 IGNASHKAMUSIC. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <!-- Мобильная плавающая кнопка (скрывается на ≥900px, у формы и в футере) -->
+  <div class="sticky-cta" id="sticky-cta">
+    <a class="btn btn--primary" href="#lead">Получить консультацию</a>
+    <a class="btn btn--outline-dark btn--icon" href="tel:+79213900531" aria-label="Позвонить в IGNASHKAMUSIC">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-phone"/></svg>
+    </a>
+  </div>
+
+  <!-- ========== СКРИПТ: меню, подсветка раздела, появление, выбор товара, форма, плавающая кнопка ========== -->
+  <script>
+    (() => {
+      document.documentElement.classList.add('js');
+
+      // ВАЖНО: сюда вставить адрес обработчика заявок (Formspree, свой API, Telegram-бот и т. д.)
+      const FORM_ENDPOINT = '';
+
+      // --- Мобильное меню ---
+      const burger = document.querySelector('.burger');
+      const nav = document.getElementById('nav');
+      const setMenu = (open) => {
+        nav.classList.toggle('is-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      };
+      burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); burger.focus(); }
+      });
+
+      // --- Подсветка текущего раздела в меню ---
+      const links = [...document.querySelectorAll('.nav__link[href^="#"]')];
+      const linkById = new Map(links.map((l) => [l.getAttribute('href').slice(1), l]));
+      if ('IntersectionObserver' in window) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            const link = linkById.get(en.target.id);
+            if (link && en.isIntersecting) {
+              links.forEach((l) => l.removeAttribute('aria-current'));
+              link.setAttribute('aria-current', 'location');
+            }
+          });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        linkById.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+      }
+
+      // --- Плавное появление блоков ---
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('is-visible'); obs.unobserve(en.target); }
+          });
+        }, { threshold: 0.12 });
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // --- Контекст заявки: что выбрал посетитель ---
+      const interestInput = document.getElementById('interest');
+      const interestNote = document.getElementById('interest-note');
+      const interestText = document.getElementById('interest-text');
+      const setInterest = (value) => {
+        interestInput.value = value;
+        interestText.textContent = value;
+        interestNote.hidden = !value;
+      };
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-interest]');
+        if (trigger) setInterest(trigger.dataset.interest);
+      });
+      document.getElementById('interest-clear').addEventListener('click', () => setInterest(''));
+
+      // --- Форма ---
+      const form = document.getElementById('lead-form');
+      const status = document.getElementById('form-status');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (!FORM_ENDPOINT) {
+          // Защита от тихой потери заявок: пока обработчик не подключён, об этом сказано прямо
+          status.textContent = 'Демо-режим: форма ещё не подключена к серверу. Укажите FORM_ENDPOINT в скрипте.';
+          return;
+        }
+
+        const submit = form.querySelector('[type="submit"]');
+        submit.disabled = true;
+        status.textContent = 'Отправляем…';
+        try {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          status.textContent = 'Спасибо! Мы свяжемся с вами в течение рабочего дня.';
+          form.reset();
+          setInterest('');
+        } catch (err) {
+          status.textContent = 'Не удалось отправить заявку. Позвоните нам или напишите в Telegram.';
+        } finally {
+          submit.disabled = false;
+        }
+      });
+
+      // --- Мобильная плавающая кнопка: прячем, пока видны основная кнопка hero, форма или футер ---
+      const sticky = document.getElementById('sticky-cta');
+      if ('IntersectionObserver' in window) {
+        const visible = new Set();
+        const stickyIo = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { en.isIntersecting ? visible.add(en.target) : visible.delete(en.target); });
+          sticky.classList.toggle('is-hidden', visible.size > 0);
+        });
+        [document.querySelector('.hero__actions'), document.getElementById('lead'), document.getElementById('contacts')]
+          .forEach((el) => el && stickyIo.observe(el));
+      }
+    })();
+  </script>
+</body>
+</html>
